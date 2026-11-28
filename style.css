@@ -1,0 +1,622 @@
+/*
+  ==========================================================
+  INI CONTOH KOMENTAR CSS
+  Cara menulis : diawali  /*  dan diakhiri  * /  (tanpa spasi)
+  Shortcut VS Code: blok teks, lalu tekan Ctrl + /
+
+  Pola dasar CSS:
+    selector {
+      properti: nilai;
+    }
+  Contoh: .logo { color: red; }  →  semua elemen class="logo" jadi merah
+
+  Jenis selector yang dipakai di file ini:
+    .nama    → class   (contoh: .card)
+    #nama    → id      (jarang dipakai untuk gaya)
+    tag      → nama tag (contoh: body, a)
+    a:hover  → saat kursor berada di atas elemen
+  ==========================================================
+*/
+
+
+/* =========================================================
+   UBAH: GANTI TEMA DI SINI
+   Ubah kode warna, simpan (Ctrl+S), lalu refresh browser (F5).
+   Cari kode warna di: https://htmlcolorcodes.com
+   ========================================================= */
+
+/* INFO: ":root" = elemen paling atas (html).
+   "--nama: nilai" = VARIABEL CSS. Dipakai di tempat lain dengan var(--nama).
+   Jadi cukup ganti di sini, semua warna di halaman ikut berubah. */
+:root {
+  --accent-1: #8b5cf6;   /* warna utama (ungu) */
+  --accent-2: #22d3ee;   /* warna kedua (biru muda) */
+  --accent-3: #f472b6;   /* warna ketiga (pink) */
+}
+
+/* Contoh kombinasi lain, salin ke atas bila mau:
+   Hijau neon : --accent-1: #22c55e; --accent-2: #a3e635; --accent-3: #14b8a6;
+   Sunset     : --accent-1: #f97316; --accent-2: #facc15; --accent-3: #ef4444;
+   Laut       : --accent-1: #3b82f6; --accent-2: #06b6d4; --accent-3: #6366f1;
+*/
+
+/* INFO: warna mode GELAP (bawaan).
+   [data-theme="dark"] = selector atribut: berlaku bila <html data-theme="dark"> */
+:root,
+[data-theme="dark"] {
+  --bg: #0b0d17;                        /* latar halaman */
+  --surface: rgba(255, 255, 255, 0.05); /* latar kotak. rgba = merah, hijau, biru, transparansi (0-1) */
+  --border: rgba(255, 255, 255, 0.1);   /* garis tepi */
+  --text: #e5e7eb;                      /* teks utama */
+  --muted: #9ca3af;                     /* teks samar */
+  --terminal: #11131f;                  /* latar jendela terminal */
+}
+
+/* INFO: warna mode TERANG. JavaScript mengganti data-theme menjadi "light" saat tombol 🌙 diklik */
+[data-theme="light"] {
+  --bg: #f5f3ff;
+  --surface: rgba(255, 255, 255, 0.75);
+  --border: rgba(15, 23, 42, 0.1);
+  --text: #1e1b4b;
+  --muted: #6b7280;
+  --terminal: #1e1b4b;
+}
+
+
+/* ===================== DASAR ===================== */
+
+/* INFO: "*" = SEMUA elemen. Menghapus jarak bawaan browser agar tampilan konsisten */
+* {
+  margin: 0;              /* jarak di LUAR elemen */
+  padding: 0;             /* jarak di DALAM elemen */
+  box-sizing: border-box; /* lebar elemen sudah termasuk padding & border (lebih mudah dihitung) */
+}
+
+html {
+  scroll-behavior: smooth; /* gulir halus saat klik menu */
+}
+
+body {
+  /* INFO: daftar font. Bila font pertama tidak ada, browser memakai font berikutnya */
+  font-family: "Space Grotesk", "Segoe UI", Arial, sans-serif;
+  color: var(--text);              /* memakai variabel warna dari :root */
+  background-color: var(--bg);
+  /* INFO: dua gradasi garis tipis = pola kotak-kotak seperti kertas grafik */
+  background-image:
+    linear-gradient(var(--border) 1px, transparent 1px),
+    linear-gradient(90deg, var(--border) 1px, transparent 1px);
+  background-size: 48px 48px;     /* ukuran satu kotak */
+  line-height: 1.6;               /* jarak antarbaris = 1,6 x ukuran huruf */
+  overflow-x: hidden;             /* cegah halaman bisa digeser ke samping */
+  transition: background-color 0.4s, color 0.4s; /* perubahan warna berjalan halus selama 0,4 detik */
+}
+
+a {
+  color: inherit;          /* warna link ikut warna induknya (bukan biru bawaan) */
+  text-decoration: none;   /* hapus garis bawah link */
+}
+
+/* INFO: class bantu untuk huruf ala kode (lebar huruf sama rata) */
+.mono {
+  font-family: "JetBrains Mono", Consolas, monospace;
+}
+
+/* INFO: class bantu untuk menyembunyikan elemen. !important = paksa menang dari aturan lain */
+.hidden {
+  display: none !important;
+}
+
+
+/* ===================== HIASAN LATAR ===================== */
+
+.blob {
+  position: fixed;          /* menempel di layar, tidak ikut ter-scroll */
+  z-index: -1;              /* taruh di belakang semua elemen (angka kecil = lebih belakang) */
+  width: 420px;
+  height: 420px;
+  border-radius: 50%;       /* 50% = bentuk lingkaran */
+  filter: blur(110px);      /* dibuat buram supaya jadi cahaya lembut */
+  opacity: 0.45;            /* 0 = tak terlihat, 1 = penuh */
+  /* INFO: menjalankan animasi "float" (didefinisikan di bawah) selama 18 detik, terus-menerus, bolak-balik */
+  animation: float 18s ease-in-out infinite alternate;
+}
+.blob-1 { top: -120px; left: -100px; background: var(--accent-1); }
+.blob-2 { top: 40%; right: -150px; background: var(--accent-2); animation-delay: -6s; }
+.blob-3 { bottom: -150px; left: 30%; background: var(--accent-3); animation-delay: -12s; }
+
+/* INFO: @keyframes = membuat animasi. "from" = keadaan awal, "to" = keadaan akhir */
+@keyframes float {
+  from { transform: translate(0, 0) scale(1); }
+  to   { transform: translate(80px, 60px) scale(1.2); } /* geser 80px kanan, 60px bawah, perbesar 1,2x */
+}
+
+
+/* ===================== MENU ATAS ===================== */
+
+.navbar {
+  position: sticky;            /* menempel di atas layar saat halaman di-scroll */
+  top: 16px;
+  z-index: 10;                 /* selalu di depan elemen lain */
+  display: flex;               /* FLEXBOX: susun isi berjajar ke samping */
+  align-items: center;         /* rata tengah secara vertikal */
+  gap: 24px;                   /* jarak antar-isi */
+  width: fit-content;          /* lebar secukupnya isi */
+  max-width: calc(100% - 32px);/* calc() = hitung otomatis: lebar layar dikurangi 32px */
+  margin: 16px auto 0;         /* atas 16px, kiri-kanan auto (= ke tengah), bawah 0 */
+  padding: 10px 14px 10px 22px;/* atas, kanan, bawah, kiri (searah jarum jam) */
+  border: 1px solid var(--border);
+  border-radius: 999px;        /* angka besar = ujung bulat penuh (bentuk pil) */
+  background: var(--surface);
+  backdrop-filter: blur(14px); /* efek kaca buram pada latar di belakangnya */
+}
+
+.logo {
+  font-weight: 700;  /* ketebalan huruf: 400 = normal, 700 = tebal */
+  font-size: 20px;
+}
+/* INFO: ".logo span" = <span> yang berada DI DALAM .logo */
+.logo span {
+  color: var(--accent-2);
+}
+
+.menu {
+  display: flex;
+  gap: 20px;
+  list-style: none;  /* hapus titik bawaan daftar <ul> */
+}
+.menu a {
+  color: var(--muted);
+  transition: color 0.2s;
+}
+/* INFO: ":hover" = gaya saat kursor berada di atas link */
+.menu a:hover {
+  color: var(--text);
+}
+
+.theme-toggle {
+  width: 38px;
+  height: 38px;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  font-size: 18px;
+  cursor: pointer;   /* kursor berubah jadi tangan */
+  background: var(--surface);
+  transition: transform 0.3s;
+}
+.theme-toggle:hover {
+  transform: rotate(25deg);  /* putar 25 derajat */
+}
+
+
+/* ===================== HERO ===================== */
+
+.hero {
+  display: grid;                        /* GRID: susun isi dalam kolom & baris */
+  grid-template-columns: 1.1fr 1fr;     /* 2 kolom; fr = bagian ruang (kiri sedikit lebih lebar) */
+  align-items: center;
+  gap: 48px;
+  max-width: 1100px;                    /* lebar maksimal agar tidak terlalu melebar di layar besar */
+  min-height: min(85vh, 760px);         /* vh = % tinggi layar. Ambil yang lebih kecil */
+  margin: 0 auto;                       /* ke tengah */
+  padding: 64px 24px;
+}
+
+.greeting {
+  display: inline-block;  /* selebar isinya, tapi bisa diberi padding */
+  margin-bottom: 16px;
+  padding: 6px 14px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+}
+
+.hero h1 {
+  /* INFO: clamp(min, ideal, max) = ukuran huruf menyesuaikan lebar layar, tapi tetap di antara 40px dan 72px */
+  font-size: clamp(40px, 6vw, 72px);
+  line-height: 1.05;
+  letter-spacing: -0.02em;  /* rapatkan jarak huruf sedikit */
+}
+
+/* INFO: teks bergradasi: latar gradasi "dipotong" mengikuti bentuk huruf */
+.gradient-text {
+  background: linear-gradient(90deg, var(--accent-1), var(--accent-2), var(--accent-3));
+  background-size: 200% auto;
+  -webkit-background-clip: text;  /* awalan -webkit- untuk dukungan browser lama */
+  background-clip: text;
+  color: transparent;
+  animation: shine 5s linear infinite;
+}
+@keyframes shine {
+  to { background-position: 200% center; }  /* gradasi bergeser = efek berkilau */
+}
+
+.typing-line {
+  margin-top: 16px;
+  font-size: 22px;
+  min-height: 1.6em;   /* em = relatif terhadap ukuran huruf. Menjaga tinggi saat teks kosong */
+  color: var(--accent-2);
+}
+
+.cursor {
+  animation: blink 1s step-end infinite;  /* kursor berkedip */
+}
+@keyframes blink {
+  50% { opacity: 0; }  /* di tengah animasi, kursor menghilang */
+}
+
+.subtitle {
+  margin-top: 8px;
+  color: var(--muted);
+}
+
+.hero-buttons {
+  display: flex;
+  flex-wrap: wrap;  /* bila tidak muat, pindah ke baris berikutnya */
+  gap: 12px;
+  margin-top: 32px;
+}
+
+/* INFO: gaya dasar semua tombol */
+.button {
+  display: inline-block;
+  padding: 12px 26px;
+  border: none;
+  border-radius: 999px;
+  font: inherit;      /* ikut font halaman (tombol punya font bawaan sendiri) */
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.button:hover {
+  transform: translateY(-3px);  /* naik 3px saat disentuh kursor */
+}
+/* INFO: ".button.primary" (tanpa spasi) = elemen yang punya class button DAN primary */
+.button.primary {
+  color: #ffffff;
+  background: linear-gradient(90deg, var(--accent-1), var(--accent-3));
+  box-shadow: 0 8px 24px -8px var(--accent-1); /* bayangan: geser-x, geser-y, blur, sebaran, warna */
+}
+.button.ghost {
+  color: var(--text);
+  border: 1px solid var(--border);
+  background: var(--surface);
+}
+
+
+/* ===================== TERMINAL ===================== */
+
+.terminal {
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  overflow: hidden;            /* potong isi yang keluar dari sudut bulat */
+  background: var(--terminal);
+  box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.6);
+  transform: rotate(2deg);     /* sedikit miring agar terlihat santai */
+  transition: transform 0.4s;
+}
+.terminal:hover {
+  transform: rotate(0deg) scale(1.02); /* lurus & sedikit membesar saat disentuh kursor */
+}
+
+.terminal-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 16px;
+  background: rgba(255, 255, 255, 0.06);
+}
+/* INFO: tiga titik warna ala jendela aplikasi */
+.dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+}
+.dot.red { background: #ff5f57; }
+.dot.yellow { background: #febc2e; }
+.dot.green { background: #28c840; }
+.terminal-title {
+  margin-left: 8px;
+  font-size: 13px;
+  color: #9ca3af;
+}
+
+.terminal-body {
+  padding: 20px;
+  font-size: 14px;
+  line-height: 1.8;
+  color: #e5e7eb;
+}
+.terminal-body .prompt { color: #28c840; }
+.terminal-body .output { margin-bottom: 6px; color: #9ca3af; }
+.terminal-body .hash { color: #febc2e; }
+
+
+/* ===================== ANGKA ===================== */
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);  /* repeat(4, 1fr) = 4 kolom sama lebar */
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+.stat {
+  display: flex;
+  flex-direction: column;   /* susun isi ke BAWAH (bukan ke samping) */
+  align-items: center;
+  padding: 24px 8px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--muted);
+}
+/* INFO: ":first-child" = elemen pertama, ":last-child" = elemen terakhir */
+.stat:first-child { border-radius: 16px 0 0 16px; }
+.stat:last-child { border-radius: 0 16px 16px 0; }
+.stat-number {
+  font-size: 40px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+
+/* ===================== SECTION ===================== */
+
+.section {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 96px 24px 0;  /* atas 96px, kiri-kanan 24px, bawah 0 */
+}
+.section-label {
+  font-size: 14px;
+  color: var(--accent-2);
+}
+.section h2 {
+  margin-bottom: 32px;
+  font-size: clamp(30px, 4vw, 44px);
+}
+
+/* INFO: beberapa selector dipisah koma = gaya yang sama untuk semuanya (efek kaca) */
+.tile,
+.card,
+.game {
+  padding: 28px;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  background: var(--surface);
+  backdrop-filter: blur(10px);
+}
+
+
+/* ===================== BENTO GRID ===================== */
+
+.bento {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);  /* 3 kolom */
+  gap: 16px;
+}
+.tile-about { grid-column: span 2; }  /* kotak "Tentang" memakan 2 kolom */
+.tile h3 {
+  margin-bottom: 10px;
+}
+.tile p {
+  color: var(--muted);
+}
+.tile-icon {
+  font-size: 32px;
+}
+.tile-small {
+  transition: transform 0.3s, border-color 0.3s;
+}
+.tile-small:hover {
+  transform: translateY(-6px) rotate(-1deg);  /* naik sedikit & miring */
+  border-color: var(--accent-1);
+}
+
+
+/* ===================== SKILL ===================== */
+
+.skill {
+  margin-bottom: 18px;
+}
+.skill-label {
+  display: flex;
+  justify-content: space-between;  /* nama skill di kiri, persen di kanan */
+  margin-bottom: 6px;
+}
+.skill-bar {
+  height: 10px;
+  border-radius: 999px;
+  overflow: hidden;
+  background: var(--border);
+}
+.skill-fill {
+  width: 0;                     /* awalnya kosong; JavaScript mengisi sesuai data-level */
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--accent-1), var(--accent-2));
+  transition: width 1.5s ease;  /* bar memanjang pelan selama 1,5 detik */
+}
+
+
+/* ===================== KARYA ===================== */
+
+.cards {
+  display: grid;
+  /* INFO: kolom otomatis: sebanyak yang muat, tiap kolom minimal 260px */
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 16px;
+}
+.card {
+  position: relative;  /* jadi patokan posisi untuk ::before di bawah */
+  overflow: hidden;
+  transition: transform 0.3s, border-color 0.3s;
+}
+/* INFO: "::before" = elemen tambahan buatan CSS (tidak ada di HTML).
+   Dipakai untuk garis warna di atas kartu */
+.card::before {
+  content: "";
+  position: absolute;     /* posisinya relatif terhadap .card */
+  inset: 0 0 auto 0;      /* menempel di atas, kanan, kiri */
+  height: 4px;
+  background: linear-gradient(90deg, var(--accent-1), var(--accent-2), var(--accent-3));
+  transform: scaleX(0);   /* awalnya lebar 0 (tersembunyi) */
+  transform-origin: left; /* memanjang dari kiri */
+  transition: transform 0.4s;
+}
+.card:hover {
+  transform: translateY(-8px);
+  border-color: var(--accent-2);
+}
+.card:hover::before {
+  transform: scaleX(1);   /* saat disentuh kursor, garis memanjang penuh */
+}
+.card-number {
+  color: var(--accent-3);
+}
+.card h3 {
+  margin: 8px 0;
+  font-size: 22px;
+}
+.card p {
+  color: var(--muted);
+}
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 16px;
+}
+.tags span {
+  padding: 2px 10px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  font-size: 13px;
+  color: var(--accent-2);
+}
+
+
+/* ===================== GAME ===================== */
+
+.game {
+  max-width: 560px;
+  text-align: center;
+}
+.game-input {
+  display: flex;
+  gap: 10px;
+  margin: 20px 0;
+}
+.game-input input {
+  flex: 1;          /* kolom isian mengambil sisa ruang */
+  min-width: 0;
+  padding: 12px 18px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  font: inherit;
+  color: var(--text);
+  background: var(--surface);
+  outline: none;    /* hapus garis fokus bawaan browser */
+}
+/* INFO: ":focus" = saat kolom sedang diketik */
+.game-input input:focus {
+  border-color: var(--accent-1);
+}
+.game-message {
+  min-height: 1.6em;
+  font-size: 18px;
+}
+.game-info {
+  margin: 8px 0 16px;
+  color: var(--muted);
+}
+/* INFO: class "win" dan "shake" ditambahkan oleh JavaScript */
+.game.win {
+  border-color: #22c55e;
+  animation: pop 0.5s;
+}
+.game.shake {
+  animation: shake 0.4s;
+}
+@keyframes pop {
+  50% { transform: scale(1.04); }  /* membesar sebentar */
+}
+@keyframes shake {
+  25% { transform: translateX(-8px); }  /* goyang kiri */
+  75% { transform: translateX(8px); }   /* goyang kanan */
+}
+
+
+/* ===================== KONTAK ===================== */
+
+.contact-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.contact {
+  padding: 14px 26px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  transition: all 0.25s;  /* "all" = semua perubahan gaya dianimasikan */
+}
+.contact:hover {
+  color: #ffffff;
+  border-color: transparent;
+  background: linear-gradient(90deg, var(--accent-1), var(--accent-3));
+}
+
+
+/* ===================== FOOTER ===================== */
+
+.footer {
+  margin-top: 96px;
+  padding: 32px 24px;
+  text-align: center;
+  font-size: 14px;
+  color: var(--muted);
+  border-top: 1px solid var(--border);
+}
+
+
+/* ===================== ANIMASI MUNCUL SAAT SCROLL ===================== */
+
+/* INFO: awalnya transparan & sedikit di bawah. JavaScript menambah class "visible" saat terlihat */
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: none;
+}
+
+
+/* ===================== TAMPILAN HP (RESPONSIVE) ===================== */
+
+/* INFO: @media = aturan yang HANYA berlaku bila syaratnya terpenuhi.
+   max-width: 800px → berlaku untuk layar selebar 800px ke bawah (tablet & HP) */
+@media (max-width: 800px) {
+  .navbar { gap: 12px; padding-left: 16px; }
+  .menu { gap: 12px; font-size: 14px; }
+  .hero { grid-template-columns: 1fr; min-height: auto; padding-top: 48px; } /* 1 kolom */
+  .terminal { transform: none; }
+  .stats { grid-template-columns: repeat(2, 1fr); }  /* 2 x 2 */
+  .stat:first-child, .stat:last-child { border-radius: 0; }
+  .bento { grid-template-columns: 1fr; }
+  .tile-about { grid-column: auto; }
+  .section { padding-top: 72px; }
+}
+
+/* INFO: layar HP kecil (480px ke bawah) */
+@media (max-width: 480px) {
+  .menu { display: none; }               /* sembunyikan menu agar tidak sesak */
+  .game-input { flex-direction: column; } /* kolom isian & tombol bertumpuk */
+}
+
+/* INFO: hormati pengguna yang mematikan animasi di pengaturan perangkatnya */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .reveal { opacity: 1; transform: none; }
+}

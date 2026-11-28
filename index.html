@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<!-- INFO: baris di atas memberi tahu browser bahwa ini dokumen HTML5 (selalu di baris pertama) -->
+
+<!--
+  ==========================================================
+  INI CONTOH KOMENTAR HTML
+  Cara menulis : diawali  <!-  -  dan diakhiri  -  ->  (tanpa spasi)
+  Fungsinya    : catatan untuk manusia. Browser tidak menampilkannya.
+  Shortcut VS Code: blok teks, lalu tekan Ctrl + /
+
+  Dua jenis komentar di file ini:
+    UBAH : bagian yang perlu kamu ganti dengan datamu
+    INFO : penjelasan cara kerja kode (cukup dibaca)
+  ==========================================================
+-->
+
+<!-- INFO: lang="id" = bahasa Indonesia; data-theme dipakai JavaScript untuk mode gelap/terang -->
+<html lang="id" data-theme="dark">
+
+<!-- INFO: <head> berisi pengaturan halaman, tidak tampil langsung di layar -->
+<head>
+  <!-- INFO: agar huruf/emoji tampil benar -->
+  <meta charset="UTF-8">
+  <!-- INFO: agar tampilan menyesuaikan layar HP (responsive) -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- UBAH: judul yang muncul di tab browser -->
+  <title>Budi Santoso | Portofolio</title>
+
+  <!-- INFO: mengambil font dari Google Fonts (butuh internet; tanpa internet memakai font cadangan) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+
+  <!-- INFO: menghubungkan file CSS (tampilan) ke halaman ini -->
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<!-- INFO: <body> berisi semua yang TAMPIL di layar -->
+<body>
+
+  <!-- INFO: hiasan latar berupa bulatan warna yang bergerak pelan (diatur di style.css bagian .blob) -->
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+  <div class="blob blob-3"></div>
+
+  <!-- ===================== MENU ATAS ===================== -->
+  <!-- INFO: <nav> = navigasi. <ul> = daftar, <li> = item daftar, <a> = link -->
+  <nav class="navbar">
+    <!-- UBAH: nama panggilanmu -->
+    <a href="#" class="logo">budi<span>.dev</span></a>
+
+    <ul class="menu">
+      <!-- INFO: href="#tentang" melompat ke elemen yang punya id="tentang" -->
+      <li><a href="#tentang">Tentang</a></li>
+      <li><a href="#karya">Karya</a></li>
+      <li><a href="#game">Game</a></li>
+      <li><a href="#kontak">Kontak</a></li>
+    </ul>
+
+    <!-- INFO: id="theme-toggle" dipakai JavaScript untuk mengenali tombol ini -->
+    <button id="theme-toggle" class="theme-toggle" aria-label="Ganti tema">🌙</button>
+  </nav>
+
+  <!-- ===================== HERO / PEMBUKA ===================== -->
+  <!-- INFO: class = nama untuk diberi gaya di CSS (boleh dipakai berulang),
+             id    = nama unik untuk dicari JavaScript (hanya satu per halaman) -->
+  <header class="hero">
+    <div class="hero-text">
+      <!-- INFO: teks ini diganti otomatis oleh JavaScript sesuai jam (ALGORITMA 1) -->
+      <p class="greeting" id="greeting">Halo 👋</p>
+
+      <!-- UBAH: nama lengkapmu. <h1> = judul terbesar, cukup satu per halaman -->
+      <h1>Saya <span class="gradient-text">Budi Santoso</span></h1>
+
+      <!-- INFO: <span id="typing"> diisi huruf demi huruf oleh JavaScript (ALGORITMA 2).
+                 Kata-katanya diubah di script.js bagian ROLES -->
+      <p class="typing-line">
+        <span class="mono">&gt;</span> <span id="typing"></span><span class="cursor">|</span>
+      </p>
+
+      <!-- UBAH: kelas, jurusan, sekolah. &middot; = karakter titik tengah (·) -->
+      <p class="subtitle">Siswa Kelas 10 PPLG &middot; SMK PGRI Solokan Jeruk</p>
+
+      <div class="hero-buttons">
+        <!-- INFO: dua class sekaligus: "button" (bentuk dasar) + "primary" (warna) -->
+        <a href="#karya" class="button primary">Lihat Karya</a>
+        <a href="#game" class="button ghost">Main Game 🎮</a>
+      </div>
+    </div>
+
+    <!-- INFO: kotak bergaya jendela terminal, berisi riwayat hidupmu ala "git log" -->
+    <div class="terminal">
+      <div class="terminal-bar">
+        <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
+        <!-- UBAH: namamu -->
+        <span class="terminal-title">budi@smk: ~</span>
+      </div>
+      <div class="terminal-body mono">
+        <!-- UBAH: isi semua baris di bawah ini. &amp; = tanda & -->
+        <p><span class="prompt">$</span> whoami</p>
+        <p class="output">budi-santoso</p>
+        <p><span class="prompt">$</span> cat cita-cita.txt</p>
+        <p class="output">Full-stack Developer 🚀</p>
+        <p><span class="prompt">$</span> git log --oneline</p>
+        <p class="output"><span class="hash">c3d4e5f</span> Belajar Git &amp; bikin website ini</p>
+        <p class="output"><span class="hash">b2c3d4e</span> Masuk SMK PGRI Solokan Jeruk</p>
+        <p class="output"><span class="hash">a1b2c3d</span> Pertama kali main komputer</p>
+        <p><span class="prompt">$</span> <span class="cursor">▌</span></p>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================== ANGKA-ANGKA ===================== -->
+  <!-- INFO: atribut data-target menyimpan angka tujuan.
+             JavaScript menghitung naik dari 0 sampai angka ini (ALGORITMA 4) -->
+  <section class="stats">
+    <!-- UBAH: ganti angka di data-target dan keterangannya -->
+    <div class="stat"><span class="stat-number" data-target="16">0</span><span>Umur (tahun)</span></div>
+    <div class="stat"><span class="stat-number" data-target="3">0</span><span>Karya</span></div>
+    <div class="stat"><span class="stat-number" data-target="120">0</span><span>Jam ngoding</span></div>
+    <div class="stat"><span class="stat-number" data-target="99">0</span><span>Gelas kopi ☕</span></div>
+  </section>
+
+  <!-- INFO: <main> = isi utama halaman -->
+  <main>
+
+    <!-- ===================== TENTANG (BENTO GRID) ===================== -->
+    <!-- INFO: <section> = satu bagian halaman. id="tentang" adalah tujuan link menu -->
+    <section id="tentang" class="section">
+      <p class="section-label mono">01 // tentang</p>
+      <h2>Kenalan, yuk!</h2>
+
+      <!-- INFO: class "bento" menyusun kotak-kotak seperti kotak bekal (lihat CSS grid) -->
+      <div class="bento">
+        <!-- INFO: class "reveal" = kotak muncul perlahan saat di-scroll -->
+        <div class="tile tile-about reveal">
+          <h3>Tentang Saya</h3>
+          <!-- UBAH: ceritakan dirimu dalam 2-3 kalimat -->
+          <p>
+            Saya siswa SMK yang baru belajar membuat website. Saya senang
+            mencoba hal baru, terutama soal teknologi dan desain. Target saya:
+            bikin aplikasi yang dipakai banyak orang.
+          </p>
+        </div>
+
+        <div class="tile tile-skill reveal">
+          <h3>Skill</h3>
+          <!--
+            UBAH: nama skill dan angkanya.
+            INFO: data-level = panjang bar dalam persen (0-100), diisi oleh JavaScript.
+            Mau tambah skill? Salin satu blok <div class="skill"> ... </div>
+          -->
+          <div class="skill" data-level="70">
+            <div class="skill-label"><span>HTML</span><span class="mono">70%</span></div>
+            <div class="skill-bar"><div class="skill-fill"></div></div>
+          </div>
+          <div class="skill" data-level="50">
+            <div class="skill-label"><span>CSS</span><span class="mono">50%</span></div>
+            <div class="skill-bar"><div class="skill-fill"></div></div>
+          </div>
+          <div class="skill" data-level="30">
+            <div class="skill-label"><span>PHP</span><span class="mono">30%</span></div>
+            <div class="skill-bar"><div class="skill-fill"></div></div>
+          </div>
+          <div class="skill" data-level="15">
+            <div class="skill-label"><span>JavaScript</span><span class="mono">15%</span></div>
+            <div class="skill-bar"><div class="skill-fill"></div></div>
+          </div>
+        </div>
+
+        <!-- UBAH: isi tiga kotak kecil ini (ikon, judul, isi) -->
+        <div class="tile tile-small reveal">
+          <span class="tile-icon">🎮</span>
+          <h3>Hobi</h3>
+          <p>Futsal, game, desain</p>
+        </div>
+        <div class="tile tile-small reveal">
+          <span class="tile-icon">🎧</span>
+          <h3>Lagu Favorit</h3>
+          <p>Lo-fi buat ngoding</p>
+        </div>
+        <div class="tile tile-small reveal">
+          <span class="tile-icon">📍</span>
+          <h3>Asal</h3>
+          <!-- PERHATIAN: cukup kota/kecamatan, JANGAN alamat lengkap -->
+          <p>Solokan Jeruk</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== KARYA ===================== -->
+    <section id="karya" class="section">
+      <p class="section-label mono">02 // karya</p>
+      <h2>Yang Pernah Saya Buat</h2>
+
+      <div class="cards">
+        <!-- INFO: <article> = satu konten yang berdiri sendiri, cocok untuk kartu karya -->
+        <!-- UBAH: isi dengan tugas atau project milikmu. Mau tambah? Salin satu <article> -->
+        <article class="card reveal">
+          <span class="card-number mono">#01</span>
+          <h3>Website Portofolio</h3>
+          <p>Website pribadi pertamaku, online gratis lewat GitHub Pages.</p>
+          <div class="tags"><span>HTML</span><span>CSS</span><span>JS</span></div>
+        </article>
+        <article class="card reveal">
+          <span class="card-number mono">#02</span>
+          <h3>Kalkulator PHP</h3>
+          <p>Kalkulator sederhana dari tugas pemrograman web.</p>
+          <div class="tags"><span>PHP</span><span>HTML</span></div>
+        </article>
+        <article class="card reveal">
+          <span class="card-number mono">#03</span>
+          <h3>Poster Acara</h3>
+          <p>Poster acara sekolah yang dibuat dengan Canva.</p>
+          <div class="tags"><span>Desain</span></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===================== GAME TEBAK ANGKA ===================== -->
+    <!-- INFO: tampilan game ada di sini, "otak"-nya ada di script.js bagian ALGORITMA 3 -->
+    <section id="game" class="section">
+      <p class="section-label mono">03 // algoritma</p>
+      <h2>Tebak Angka Favoritku</h2>
+
+      <div class="game reveal">
+        <p>Aku memikirkan angka antara <b>1</b> dan <b id="max-number">100</b>. Bisa tebak?</p>
+        <div class="game-input">
+          <!-- INFO: <input type="number"> = kolom isian khusus angka -->
+          <input type="number" id="guess-input" placeholder="Tebakanmu..." min="1">
+          <button id="guess-button" class="button primary">Tebak!</button>
+        </div>
+        <!-- INFO: pesan "terlalu kecil/besar" ditulis JavaScript ke elemen ini -->
+        <p id="game-message" class="game-message mono">Silakan mulai menebak 👆</p>
+        <p class="mono game-info">Percobaan: <span id="attempts">0</span></p>
+        <!-- INFO: class "hidden" = disembunyikan; JavaScript memunculkannya saat tebakan benar -->
+        <button id="reset-button" class="button ghost hidden">Main Lagi 🔄</button>
+      </div>
+    </section>
+
+    <!-- ===================== KONTAK ===================== -->
+    <section id="kontak" class="section">
+      <p class="section-label mono">04 // kontak</p>
+      <h2>Ayo Terhubung</h2>
+      <!--
+        PERHATIAN: website ini bisa dilihat SIAPA SAJA.
+        JANGAN tulis nomor HP, alamat rumah, atau NIK.
+      -->
+      <div class="contact-list">
+        <!-- UBAH: ganti link dan username.
+             INFO: target="_blank" = buka di tab baru; mailto: = buka aplikasi email -->
+        <a href="https://github.com/budi123" target="_blank" class="contact">💻 GitHub</a>
+        <a href="https://instagram.com/budi123" target="_blank" class="contact">📷 Instagram</a>
+        <a href="mailto:budi@example.com" class="contact">✉️ Email</a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer mono">
+    <!-- UBAH: namamu. INFO: tahun di dalam <span id="year"> diisi otomatis oleh JavaScript -->
+    <p>&copy; <span id="year">2026</span> Budi Santoso &middot; dibuat dengan HTML, CSS, JS &amp; Git</p>
+  </footer>
+
+  <!-- INFO: memanggil file JavaScript. Ditaruh paling bawah agar semua elemen
+             di atas sudah ada saat JavaScript mencarinya -->
+  <script src="script.js"></script>
+</body>
+</html>
